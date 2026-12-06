@@ -47,7 +47,11 @@
 
 .portfolio-board {
   min-height: max(100svh, 1100px);
-  background: radial-gradient(ellipse at 50% 35%, var(--color-surface-raised) 0%, var(--color-surface) 65%);
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    var(--color-surface-raised) 0%,
+    var(--color-surface) 65%
+  );
 }
 
 .portfolio-content {
@@ -274,7 +278,7 @@ a:focus-visible {
   width: 6px;
   height: 6px;
   flex: 0 0 6px;
-  background: currentColor;
+  background: #ffffff2d;
   border: 1px solid currentColor;
   border-radius: 50%;
 }
