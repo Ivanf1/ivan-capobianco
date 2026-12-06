@@ -1,8 +1,8 @@
 export default function SiteHeader() {
   return (
-    <header className="site-header">
-      <a className="site-name" href="#home" aria-label="Ivan Capobianco — home">Ivan Capobianco</a>
-      <nav aria-label="Main navigation">
+    <header className="flex items-center justify-between gap-6 border-b border-border py-9 max-rail:flex-wrap max-rail:gap-5 max-rail:py-6">
+      <a className="text-brand font-semibold" href="#home" aria-label="Ivan Capobianco — home">Ivan Capobianco</a>
+      <nav className="flex gap-7 text-sm max-rail:ml-auto max-rail:flex-wrap max-rail:gap-x-5 max-rail:gap-y-3" aria-label="Main navigation">
         <a href="#projects">Projects</a>
         <a href="#about">About me</a>
         <a href="#contact">Contact</a>

@@ -7,37 +7,37 @@ export default function About() {
     { title: "Certifications", entries: about.certifications },
   ];
   return (
-    <section id="about" className="home-section" aria-labelledby="about-title">
-      <p className="section-eyebrow">About me</p>
-      <h2 id="about-title">My background.</h2>
-      <p className="section-description">{about.introduction}</p>
-      <div className="background-list">
+    <section id="about" className="scroll-mt-8 py-20 max-rail:py-14" aria-labelledby="about-title">
+      <p className="mb-5 text-xs tracking-eyebrow text-accent">About me</p>
+      <h2 id="about-title" className="text-section tracking-heading">My background.</h2>
+      <p className="mt-6 max-w-copy leading-body text-muted">{about.introduction}</p>
+      <div className="mt-10">
         {groups.map((group) => (
-          <div className="background-group" key={group.title}>
-            <h3>{group.title}</h3>
+          <div className="border-b border-border py-7 last:border-b-0" key={group.title}>
+            <h3 className="mb-7 text-entry font-medium tracking-tight text-accent">{group.title}</h3>
             {group.entries.length ? (
-              <ul>
+              <ul className="space-y-8">
                 {group.entries.map((entry) => (
                   <li key={`${entry.title}-${entry.organization}-${entry.period}`}>
-                    <div className="background-entry">
-                      <p className="background-period">{entry.period ?? ""}</p>
-                      <div className="background-entry-content">
-                        <h4>{entry.title}</h4>
-                        <p className="background-organization">{entry.organization}</p>
+                    <div className="grid grid-cols-background gap-6 max-rail:grid-cols-1 max-rail:gap-2">
+                      <p className="pt-1 text-meta leading-normal text-muted">{entry.period ?? ""}</p>
+                      <div className="border-l border-border-strong pl-6 max-rail:border-l-0 max-rail:pl-0">
+                        <h4 className="mb-1.5 text-entry">{entry.title}</h4>
+                        <p className="text-sm leading-relaxed text-ink">{entry.organization}</p>
                         {Array.isArray(entry.description) ? (
-                          <ul className="background-description background-bullets">
+                          <ul className="mt-3.5 max-w-detail list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
                             {entry.description.map((item) => <li key={item}>{item}</li>)}
                           </ul>
                         ) : entry.description ? (
-                          <p className="background-description">{entry.description}</p>
+                          <p className="mt-3.5 max-w-detail text-sm leading-relaxed text-muted">{entry.description}</p>
                         ) : null}
-                        {entry.credentialUrl && <a className="text-link" href={entry.credentialUrl}>View credential</a>}
+                        {entry.credentialUrl && <a className="text-accent underline underline-offset-4 hover:text-ink" href={entry.credentialUrl}>View credential</a>}
                       </div>
                     </div>
                   </li>
                 ))}
               </ul>
-            ) : <p className="background-pending">Details coming soon.</p>}
+            ) : <p className="text-sm">Details coming soon.</p>}
           </div>
         ))}
       </div>

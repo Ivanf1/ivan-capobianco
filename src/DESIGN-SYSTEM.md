@@ -1,52 +1,44 @@
-# Design system
+# Tailwind design system
+
+The Tailwind v4 theme in [index.css](./index.css) is the source of truth. Use named utilities instead of arbitrary values and inline calculations.
+
+## Spacing and layout
+
+Use Tailwind's 0.25rem spacing scale: `gap-2`, `p-4`, `mt-6`, `space-y-8`. Sections use `py-20 max-rail:py-14`; entry lists use `space-y-8`, bullets `space-y-2`. The old parallel space variables are removed.
+
+The `rail` breakpoint is 47.5rem (760px). Below it, content is full width and rails are hidden. Desktop `rail:px-rail` reserves the columns without a JSX calculation. Its theme token references the column width in [pcb-tokens.css](./pcb-tokens.css). Use `max-w-5xl` for the center, `max-w-copy` and `max-w-detail` for text.
+
+Two reusable Tailwind utilities cover site-specific geometry: `bg-board` for the gradient and `grid-cols-background` for the date/content grid. Mobile uses `grid-cols-1`.
+
+## Colors
+
+| Utilities | Role |
+| --- | --- |
+| `bg-surface`, `bg-surface-raised` | Graphite surfaces |
+| `text-ink` | Primary text |
+| `text-muted` | Secondary text |
+| `text-accent`, `outline-accent` | Copper accents and focus |
+| `border-border`, `border-border-strong` | Dividers |
+| `bg-perforation` | Mouse-bite fill |
+
+Define colors once in `@theme`, not as duplicate aliases. PCB material tokens remain separate for solder, metals, packages, and light.
 
 ## Typography
 
-The site uses a major-third type scale with a 1.25 ratio and a 16px base. This gives the page a measured editorial hierarchy without introducing a display font or additional dependency.
+Use `font-sans` for UI and `font-mono` for technical labels. The 16px base and major-third heading hierarchy are exposed as:
 
-| Token      | Size | Use                                             |
-| ---------- | ---: | ----------------------------------------------- |
-| `--type-0` | 16px | body copy and default text                      |
-| `--type-1` | 20px | navigation emphasis, entry titles, group titles |
-| `--type-2` | 25px | approach and project titles                     |
-| `--type-3` | 31px | reserved intermediate step                      |
-| `--type-4` | 39px | reserved large step                             |
-| `--type-5` | 49px | section headings                                |
+| Utility | Size |
+| --- | --- |
+| `text-meta` | 13px |
+| `text-sm`, `text-base` | 14px / 16px |
+| `text-brand` | 15px |
+| `text-entry` | 20px |
+| `text-subheading` | 25px |
+| `text-section` | Fluid 32–49px |
+| `text-display` | Fluid 32–67px |
 
-The hero heading uses a responsive clamp from the scale into a larger 4.2rem display size. Section headings use the `--type-5` ceiling, while body descriptions remain muted with a 1.7 line height. On small screens the same relationships remain, with responsive clamps reducing only display headings.
+Heading tokens include line heights. Use `tracking-heading`, `tracking-eyebrow`, and `leading-body` for shared typography.
 
-## Spacing
+## CSS boundaries
 
-Layout uses a 4px base unit. Prefer the CSS custom properties in `index.css` over one-off pixel values:
-
-| Token        | Value | Typical use            |
-| ------------ | ----: | ---------------------- |
-| `--space-1`  |   4px | tiny offsets           |
-| `--space-2`  |   8px | inline/detail spacing  |
-| `--space-3`  |  12px | compact controls       |
-| `--space-4`  |  16px | standard content gap   |
-| `--space-5`  |  20px | labels and link groups |
-| `--space-6`  |  24px | component padding      |
-| `--space-7`  |  28px | grouped content        |
-| `--space-8`  |  32px | section sub-spacing    |
-| `--space-10` |  40px | list starts            |
-| `--space-11` |  44px | larger list starts     |
-| `--space-14` |  56px | mobile section rhythm  |
-| `--space-20` |  80px | desktop section rhythm |
-| `--space-28` | 112px | hero breathing room    |
-
-Responsive layouts may reduce section rhythm at the mobile breakpoint, but should keep the same scale.
-
-## Color
-
-Use semantic tokens instead of raw colors in page components:
-
-- `--color-surface`: primary graphite background
-- `--color-surface-raised`: subtle raised/background gradient tone
-- `--color-ink`: primary warm paper text
-- `--color-ink-muted`: secondary text and metadata
-- `--color-accent`: copper links, eyebrows, and interaction accents
-- `--color-border`: low-contrast separators
-- `--color-border-strong`: structural dividers inside content
-
-PCB artwork has its own material tokens in `pcb-tokens.css`; those remain separate because they describe traces, solder, packages, and glow materials rather than page UI.
+Page components use Tailwind utilities. Base styles handle document defaults and keyboard focus. Remaining custom CSS handles SVG rendering, filters, masks, and variable-driven interaction transforms. Necessary PCB calculations stay in CSS, not JSX. Obsolete page selectors have been removed.

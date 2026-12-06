@@ -9,12 +9,12 @@ import MouseBiteDivider from "./components/MouseBiteDivider";
 
 export default function App() {
   return (
-    <div id="home" className="portfolio-board relative isolate">
-      <a className="skip-link" href="#main">
+    <div id="home" className="relative isolate min-h-svh bg-board rail:px-rail">
+      <a className="absolute left-4 top-2 z-10 -translate-y-full bg-surface p-2 focus:translate-y-0" href="#main">
         Skip to content
       </a>
       <PcbEdges />
-      <div className="portfolio-content mx-auto flex min-h-svh max-w-5xl flex-col px-6 sm:px-12">
+      <div className="relative mx-auto flex min-h-svh w-full max-w-5xl flex-col px-3 rail:px-12">
         <SiteHeader />
 
         <main id="main">
@@ -28,7 +28,7 @@ export default function App() {
           <ContactSection />
         </main>
 
-        <footer className="border-t border-white/10 py-6 text-sm text-muted">
+        <footer className="border-t border-border py-6 text-sm text-muted">
           Ivan Capobianco
         </footer>
       </div>

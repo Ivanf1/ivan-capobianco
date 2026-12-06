@@ -6,12 +6,12 @@ const steps = [
 
 export default function ApproachSection() {
   return (
-    <section className="home-section" aria-labelledby="approach-title">
-      <p className="section-eyebrow">How I work</p>
-      <h2 id="approach-title">From parts to a working system.</h2>
-      <p className="section-description">I’m a computer engineer working across hardware design, assembly, and software integration. The part that interests me is how they come together.</p>
-      <div className="approach-list">
-        {steps.map(([title, description]) => <div key={title}><h3>{title}</h3><p>{description}</p></div>)}
+    <section className="scroll-mt-8 py-20 max-rail:py-14" aria-labelledby="approach-title">
+      <p className="mb-5 text-xs tracking-eyebrow text-accent">How I work</p>
+      <h2 id="approach-title" className="text-section tracking-heading">From parts to a working system.</h2>
+      <p className="mt-6 max-w-copy leading-body text-muted">I’m a computer engineer working across hardware design, assembly, and software integration. The part that interests me is how they come together.</p>
+      <div className="mt-11 grid gap-7">
+        {steps.map(([title, description]) => <div key={title}><h3 className="mb-2 text-subheading">{title}</h3><p className="max-w-xl leading-body text-muted">{description}</p></div>)}
       </div>
     </section>
   )
