@@ -62,6 +62,7 @@
 
 .pcb-edges {
   position: absolute;
+  display: block;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
@@ -130,8 +131,15 @@
 }
 
 @media (max-width: 760px) {
+  .pcb-edges {
+    display: none;
+  }
+  .mouse-bite-holes i:nth-child(n + 17) {
+    display: none;
+  }
   .portfolio-content {
-    width: calc(100% - (2 * var(--pcb-rail-column-width)) - var(--pcb-rail-column-gap));
+    width: 100%;
+    max-width: none;
     padding-inline: 12px;
   }
   .pcb-rail {
@@ -151,10 +159,13 @@
     --pcb-rail-inset: 4px;
   }
   .portfolio-content {
-    width: calc(100% - (2 * var(--pcb-rail-column-width)) - var(--pcb-rail-column-gap));
+    width: 100%;
   }
   .portfolio-content h1 {
     font-size: 2rem;
+  }
+  .mouse-bite-holes i:nth-child(n + 11) {
+    display: none;
   }
   .pcb-rail-left {
     left: var(--pcb-rail-inset);
