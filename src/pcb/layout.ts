@@ -85,7 +85,7 @@ export const rails: Record<"left" | "right", Rail> = {
         interaction: { trigger: "glow", effect: "conduct" },
       },
       viaRatio("supply", 83, 0.06),
-      viaRatio("input", 20, 0.25),
+      viaRatio("input", 36, 0.25),
       viaRatio("return", 45, 0.6),
       viaRatio("signal", 27, 0.65),
       viaRatio("end-1", 25, 0.96),

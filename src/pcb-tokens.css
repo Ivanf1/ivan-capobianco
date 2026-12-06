@@ -1,6 +1,8 @@
 :root {
   --pcb-rail-column-width: 120px;
   --pcb-rail-column-gap: 0px;
+  /* Equal padding on BOTH sides of each column; artwork width subtracts 2x this. */
+  --pcb-rail-inset: 10px;
   --pcb-glow-core: #ffd28b;
   --pcb-glow-halo: #e68a35;
   --pcb-trace: #92603e;

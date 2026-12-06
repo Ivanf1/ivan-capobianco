@@ -149,7 +149,6 @@ export default function PcbEdges() {
                 />
               </mask>
             </defs>
-            <path className="pcb-edge-line" d={`M${side === "left" ? 113 : 7} 0V${railHeight}`} />
             <g className="pcb-traces">
               {result.routes.map((route) => (
                 <path key={route.id} data-connection={route.id} d={route.d} />

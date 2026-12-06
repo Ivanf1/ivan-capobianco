@@ -67,24 +67,34 @@
   pointer-events: none;
 }
 
+/* Boundaries belong to the columns, not to the inset artwork viewBox. */
+.pcb-edges::before,
+.pcb-edges::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: #bca27b1f;
+}
+.pcb-edges::before {
+  left: var(--pcb-rail-column-width);
+}
+.pcb-edges::after {
+  right: var(--pcb-rail-column-width);
+}
+
 .pcb-rail {
   position: absolute;
   top: 0;
-  width: var(--pcb-rail-column-width);
+  width: calc(var(--pcb-rail-column-width) - 2 * var(--pcb-rail-inset));
   height: 1080px;
 }
 
 .pcb-rail-left {
-  left: 10px;
+  left: var(--pcb-rail-inset);
 }
 .pcb-rail-right {
-  right: 10px;
-}
-
-.pcb-edge-line {
-  stroke: #bca27b;
-  stroke-opacity: 0.12;
-  stroke-width: 1;
+  right: var(--pcb-rail-inset);
 }
 
 .pcb-traces {
@@ -125,32 +135,32 @@
     padding-inline: 12px;
   }
   .pcb-rail {
-    width: var(--pcb-rail-column-width);
     height: 648px;
   }
   .pcb-rail-left {
-    left: -5px;
+    left: var(--pcb-rail-inset);
   }
   .pcb-rail-right {
-    right: -5px;
+    right: var(--pcb-rail-inset);
   }
 }
 
 @media (max-width: 420px) {
   :root {
     --pcb-rail-column-width: 48px;
+    --pcb-rail-inset: 4px;
   }
   .portfolio-content {
-    width: calc(100% - 96px);
+    width: calc(100% - (2 * var(--pcb-rail-column-width)) - var(--pcb-rail-column-gap));
   }
   .portfolio-content h1 {
     font-size: 2rem;
   }
   .pcb-rail-left {
-    left: -21px;
+    left: var(--pcb-rail-inset);
   }
   .pcb-rail-right {
-    right: -21px;
+    right: var(--pcb-rail-inset);
   }
 }
 
