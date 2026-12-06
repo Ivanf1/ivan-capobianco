@@ -1,4 +1,4 @@
-import { about } from "./content/about";
+import { about } from "../content/about";
 
 export default function About() {
   const groups = [
@@ -31,19 +31,13 @@ export default function About() {
                         ) : entry.description ? (
                           <p className="background-description">{entry.description}</p>
                         ) : null}
-                        {entry.credentialUrl && (
-                          <a className="text-link" href={entry.credentialUrl}>
-                            View credential
-                          </a>
-                        )}
+                        {entry.credentialUrl && <a className="text-link" href={entry.credentialUrl}>View credential</a>}
                       </div>
                     </div>
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="background-pending">Details coming soon.</p>
-            )}
+            ) : <p className="background-pending">Details coming soon.</p>}
           </div>
         ))}
       </div>

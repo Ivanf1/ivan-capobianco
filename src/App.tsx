@@ -1,5 +1,5 @@
 import PcbEdges from "./PcbEdges";
-import About from "./About";
+import About from "./components/About";
 import SiteHeader from "./components/SiteHeader";
 import HeroSection from "./components/HeroSection";
 import ApproachSection from "./components/ApproachSection";
@@ -18,8 +18,8 @@ export default function App() {
 
         <main id="main">
           <HeroSection />
-          <ApproachSection />
-          <ProjectsSection />
+          {/* <ApproachSection /> */}
+          {/* <ProjectsSection /> */}
 
           <About />
           <ContactSection />

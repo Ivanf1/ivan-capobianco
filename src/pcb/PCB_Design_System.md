@@ -7,6 +7,8 @@
 - `artwork.ts`: SVG imports and per-instance gradient ID scoping. Only trusted, bundled SVG strings are rendered inline. No user-provided SVG content.
 - `../pcb-tokens.css`: shared visual tokens. SVG materials inherit these tokens, with fallbacks so each asset also works standalone.
 
+Rail columns are controlled by the `--pcb-rail-column-width` token in `src/pcb-tokens.css`; changing that one value updates both left and right columns while preserving the rail's internal SVG coordinate system.
+
 ## Editing a layout
 
 For example, move `D1` by changing its x/y in `layout.ts`. Its anode remains connected to `R1.1`. If their x coordinates differ, add a lane to that connection. Removing `D1` omits its attached routes and reports incomplete connection references in the development console. Remove those connection declarations as well when the deletion is intentional.
@@ -32,6 +34,5 @@ Run all PCB checks with `node --test src/pcb/*.test.mjs`.
 Instances can opt in with `interaction: { trigger: 'glow', effect: 'illuminate', pin: 'anode' }`. D1 uses this configuration. The named pin must belong to a successfully routed connection; disconnected or invalid pins remain inactive. Brightness matches the trace mask at that pin, including the component's placement and scale. The effect represents scroll progress, not an electrical simulation.
 
 The renderer exposes intensity through `--pcb-activation` (0–1). An SVG implements illumination with a `pcb-emission` group whose opacity uses this variable with a zero fallback. The LED is the first asset implementing this effect; other assets remain unchanged until their response artwork is added. Emission settles over 120 ms and then remains still. Reduced-motion mode hides emission along with the moving trace glow.
-
 
 The pushbutton supports `interaction: { trigger: 'glow', effect: 'press', pin: 'B1' }`. Its actuator depresses with the glow intensity at B1 while the case, pins, and traces remain fixed. `--pcb-press` drives the actuator separately from illumination; scroll reversal releases it, and stopping scroll holds its position after the 120 ms transition. Reduced-motion mode leaves it released. There is no independent animation loop or simulated electrical switching.

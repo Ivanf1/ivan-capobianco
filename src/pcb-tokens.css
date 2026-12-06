@@ -1,4 +1,6 @@
 :root {
+  --pcb-rail-column-width: 120px;
+  --pcb-rail-column-gap: 0px;
   --pcb-glow-core: #ffd28b;
   --pcb-glow-halo: #e68a35;
   --pcb-trace: #92603e;
