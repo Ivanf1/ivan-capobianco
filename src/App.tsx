@@ -5,6 +5,7 @@ import HeroSection from "./components/HeroSection";
 import ApproachSection from "./components/ApproachSection";
 import ProjectsSection from "./components/ProjectsSection";
 import ContactSection from "./components/ContactSection";
+import MouseBiteDivider from "./components/MouseBiteDivider";
 
 export default function App() {
   return (
@@ -21,7 +22,9 @@ export default function App() {
           {/* <ApproachSection /> */}
           {/* <ProjectsSection /> */}
 
+          <MouseBiteDivider />
           <About />
+          <MouseBiteDivider />
           <ContactSection />
         </main>
 

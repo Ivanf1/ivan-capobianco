@@ -237,9 +237,28 @@ a:focus-visible {
 .home-intro {
   padding-block: 110px 140px;
 }
+.mouse-bite-divider {
+  width: 100%;
+  padding-block: 4px;
+  color: #ffffff3e;
+}
+.mouse-bite-holes {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+.mouse-bite-holes i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  background: currentColor;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
 .home-section {
   padding-block: 80px;
-  border-top: 1px solid #ffffff18;
   scroll-margin-top: 32px;
 }
 .section-eyebrow {
