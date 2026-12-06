@@ -91,14 +91,14 @@ export const about = {
   ] as BackgroundEntry[],
   certifications: [
     {
-      title: "UAS Pilot - OPEN A1/A3 Category",
-      organization: "EASA — European Union Aviation Safety Agency",
-      period: "Issued Jan 2025 · Expires Jan 2030",
-    },
-    {
       title: "Radioamatore",
       organization: "Ministero delle Imprese e del Made in Italy",
       period: "Issued Jul 2026",
+    },
+    {
+      title: "UAS Pilot - OPEN A1/A3 Category",
+      organization: "EASA — European Union Aviation Safety Agency",
+      period: "Issued Jan 2025 · Expires Jan 2030",
     },
   ] as BackgroundEntry[],
 };
