@@ -32,9 +32,8 @@
   --spacing-rail: var(--pcb-rail-column-width);
 }
 
-/* Reusable geometry belongs here, never in JSX arbitrary-value classes. */
 @utility bg-board {
-  background: radial-gradient(ellipse at 50% 35%, var(--color-surface-raised) 0%, var(--color-surface) 65%);
+  background: var(--color-surface);
 }
 @utility grid-cols-background {
   grid-template-columns: minmax(7.5rem, 0.7fr) 2fr;
@@ -48,7 +47,6 @@
   pointer-events: none;
 }
 
-/* Boundaries belong to the columns, not to the inset artwork viewBox. */
 .pcb-edges::before,
 .pcb-edges::after {
   content: "";
@@ -111,7 +109,9 @@
 }
 
 @variant max-rail {
-  .pcb-edges { display: none; }
+  .pcb-edges {
+    display: none;
+  }
 }
 
 @layer base {
@@ -133,7 +133,7 @@
   }
 }
 
-/* One scroll-positioned light band; no timers, looping animation, or scroll interception. */
+/* One scroll-positioned light band */
 .pcb-glow {
   fill: none;
   stroke-linejoin: round;
@@ -187,7 +187,6 @@
     display: none;
   }
 }
-
 
 @layer base {
   a:focus-visible {
