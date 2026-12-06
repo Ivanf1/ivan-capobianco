@@ -1,0 +1,42 @@
+# Raspbot model workflow
+
+## Outputs
+
+- `public/models/raspbot.glb`: Draco-compressed web model (~3.1 MiB).
+- `public/models/raspbot-preview.png`: screenshot of the assembled viewer; also used when WebGL/loading fails.
+- `public/models/raspbot.report.json`: source mesh counts, triangle counts, materials, and pre-orientation assembly bounds in meters.
+
+The original `/Users/ivan/Downloads/chassis.fbx` is not modified. The conversion retains 14 named assembly nodes and joins their 3,119 meshes into 14 Blender meshes. glTF splits these by material into rendering primitives; it does not mean only 14 draw calls. No decimation was applied: the ~867k triangles remain, with Draco quantization/compression for download size. Further geometry simplification is a separate visual-quality decision.
+
+## Rebuild from Fusion
+
+Run Blender in a separate background process (not inside a working Blender session):
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python scripts/prepare-raspbot.py -- /Users/ivan/Downloads/chassis.fbx /absolute/path/to/new-output.glb
+```
+
+The script refuses to overwrite an existing output. It isolates shared mesh data, keeps world-space geometry fixed while joining, and checks each assembly's vertex bounds before/after within 0.00001m. It then rotates the imported negative-Y-up model upright and exports Y-up glTF. It also retains the source material assignments; this does not guarantee all Fusion appearance shaders translate identically.
+
+Inspect the new output before replacing the served model. Never merge across independently movable assemblies. If the number or names of assemblies change, update conversion assertions and the configuration together.
+
+## Viewer
+
+[RaspbotViewer](../src/components/RaspbotViewer.tsx) automatically loads [ModelCanvas](../src/components/ModelCanvas.tsx) on the Raspbot page. The viewer is the primary centered hero, ahead of project metadata and prose. Three.js and its local Draco decoder assets are bundled by Vite; no third-party model hosting or decoder CDN is used. Other project pages do not load the 3D module.
+
+The model is normalized to a longest dimension of two viewer units. [raspbot-model.ts](../src/content/raspbot-model.ts) specifies each group's explosion offset in those units: X horizontal, Y up, Z depth. These are illustrative presentation offsets, not a physical disassembly sequence. The viewer converts world offsets into the group's parent space and always derives positions from the original assembled transforms, avoiding drift. Slider changes refit the camera using individual mesh bounds, avoiding excess empty space around an exploded global bounding box. Reset restores both camera and assembly positions.
+
+The borderless stage extends across the center column beyond its text padding. It inherits the page background and uses `h-model-stage` (76svh, bounded between 28rem and 56rem). Metadata follows the viewer; camera controls are tucked into a disclosure below it. A subtle warm rim light and slow camera drift provide the cinematic treatment without a dashboard-style frame.
+
+The cinematic introduction holds assembled for 900ms, then eases to exploded over 3600ms using smootherstep and a subtle 0.18-radian camera orbit. It runs once, not in a loop. The timeline waits while the stage is offscreen or the document hidden. Dragging, slider changes, and camera buttons cancel the reveal. Replay starts it again; Stop animation freezes it. Reduced-motion users start assembled without autoplay; an explicit replay shows the exploded state immediately. Changing the motion preference to reduce stops and resets the reveal.
+
+Drag rotates; the collapsed camera controls provide keyboard-accessible rotation/zoom/reset, and the native range slider supports keyboard interaction. Wheel zoom is disabled to keep page scrolling available. Outside the finite introduction, rendering occurs only on camera, size, or slider changes. Device pixel ratio is capped at 1.5. Model downloads and animation frames are canceled on unmount and GPU resources/workers are disposed. Stage height is the shared Tailwind `h-model-stage` token.
+
+## Verification
+
+```sh
+npm run build
+TEST_BROWSER_PATH='/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' npm run test:viewer
+```
+
+Or omit `TEST_BROWSER_PATH` when Playwright Chromium is installed. Tests start/reuse production preview on port 4173 (or use an existing server supplied through `TEST_BASE_URL`). They cover desktop and phone widths, automatic loading/reveal, interruption, reduced motion, explosion/reset controls, horizontal overflow, and failed downloads. Screenshots are saved under ignored `test-results/`.

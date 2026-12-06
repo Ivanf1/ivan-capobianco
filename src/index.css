@@ -30,6 +30,7 @@
   --container-copy: 36.25rem;
   --container-detail: 38.75rem;
   --spacing-rail: var(--pcb-rail-column-width);
+  --spacing-model-stage: clamp(28rem, 76svh, 56rem);
 }
 
 @utility bg-board {
