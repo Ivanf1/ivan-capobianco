@@ -2,14 +2,15 @@ import { about } from "../content/about";
 
 export default function About() {
   const groups = [
-    { title: "Education", entries: about.education },
     { title: "Work experience", entries: about.experience },
+    { title: "Education", entries: about.education },
     { title: "Certifications", entries: about.certifications },
   ];
   return (
     <section id="about" className="scroll-mt-8 py-20 max-rail:py-14" aria-labelledby="about-title">
-      <p className="mb-5 text-xs tracking-eyebrow text-accent">About me</p>
-      <h2 id="about-title" className="text-section tracking-heading">My background.</h2>
+      <a href="/" className="mb-8 inline-block text-sm text-muted hover:text-ink">← Home</a>
+      <p className="mb-5 text-xs tracking-eyebrow text-accent">Résumé</p>
+      <h1 id="about-title" className="text-section tracking-heading">My background.</h1>
       <p className="mt-6 max-w-copy leading-body text-muted">{about.introduction}</p>
       <div className="mt-10">
         {groups.map((group) => (

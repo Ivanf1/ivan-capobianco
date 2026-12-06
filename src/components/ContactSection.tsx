@@ -10,17 +10,18 @@ export default function ContactSection() {
         Let’s talk.
       </h2>
       <p className="mt-6 max-w-copy leading-body text-muted">
-        If you want to talk about robotics, embedded systems, or a project, you can reach me here.
+        Have a project in mind? I’d love to hear about it.
       </p>
-      <div className="mt-8 flex flex-col md:flex-row gap-5" aria-label="Contact links">
+      <div className="mt-8 flex flex-col items-start gap-5" aria-label="Contact links">
         <a
-          className="text-accent underline underline-offset-4 hover:text-ink"
+          className="break-all text-entry text-accent underline underline-offset-4 hover:text-ink"
           href="mailto:capobianco.ivan@gmail.com"
         >
           capobianco.ivan@gmail.com
         </a>
+        <div className="flex gap-6 text-sm text-muted">
         <a
-          className="text-accent underline underline-offset-4 hover:text-ink"
+          className="hover:text-ink"
           href="https://www.linkedin.com/in/ivan-capobianco/"
           target="_blank"
           rel="noreferrer"
@@ -28,13 +29,14 @@ export default function ContactSection() {
           LinkedIn <span aria-hidden="true">↗</span>
         </a>
         <a
-          className="text-accent underline underline-offset-4 hover:text-ink"
+          className="hover:text-ink"
           href="https://www.github.com/Ivanf1"
           target="_blank"
           rel="noreferrer"
         >
           GitHub <span aria-hidden="true">↗</span>
         </a>
+        </div>
       </div>
     </section>
   );
