@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 60" width="22" height="60" fill="none">
+<defs>
+          <linearGradient id="pcb-metal" x2="1" y2="1">
+            <stop stop-color="var(--pcb-metal-light, #e5c494)" /><stop offset=".35" stop-color="var(--pcb-metal-mid, #96734b)" />
+            <stop offset=".65" stop-color="var(--pcb-metal-warm, #c7a375)" /><stop offset="1" stop-color="var(--pcb-metal-dark, #5d4935)" />
+          </linearGradient>
+          <linearGradient id="pcb-solder" x2=".8" y2="1">
+            <stop stop-color="var(--pcb-solder-light, #e0ddd0)" /><stop offset=".3" stop-color="var(--pcb-solder-mid, #77796e)" />
+            <stop offset=".6" stop-color="var(--pcb-solder-warm, #b5b5a7)" /><stop offset="1" stop-color="var(--pcb-solder-dark, #45483f)" />
+          </linearGradient>
+          <linearGradient id="pcb-package" x2="1" y2="1">
+            <stop stop-color="var(--pcb-package-light, #363936)" /><stop offset=".5" stop-color="var(--pcb-package-mid, #232624)" />
+            <stop offset="1" stop-color="var(--pcb-package-dark, #111413)" />
+          </linearGradient>
+          <linearGradient id="pcb-amber" x2="1" y2=".3">
+            <stop stop-color="#8c410e" /><stop offset=".3" stop-color="#f3a332" />
+            <stop offset=".6" stop-color="#e8911c" /><stop offset="1" stop-color="#79330b" />
+          </linearGradient>
+          <radialGradient id="pcb-led-light">
+            <stop stop-color="#ffe9ac" /><stop offset=".28" stop-color="#ffbd43" />
+            <stop offset="1" stop-color="#f08b16" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+<g transform="translate(-39 -262)">
+          <circle cx="50" cy="268" r="4.5" fill="url(#pcb-solder)" stroke="#524d40" /><circle cx="50" cy="316" r="4.5" fill="url(#pcb-solder)" stroke="#524d40" />
+          <!-- Rounded, gradient-filled leads match the LED artwork and overlap the body. -->
+          <rect x="48.5" y="268" width="3" height="13" rx="1" fill="url(#pcb-solder)" />
+          <rect x="48.5" y="305" width="3" height="11" rx="1" fill="url(#pcb-solder)" />
+          <rect x="43" y="279" width="14" height="26" rx="4" fill="#b2a080" stroke="#756b53" />
+          <path d="M44 284H56M44 289H56" stroke="#704026" stroke-width="3" />
+          <path d="M44 295H56" stroke="#383a32" stroke-width="3" />
+          <path d="M44 301H56" stroke="#b59253" stroke-width="2" /></g>
+</svg>

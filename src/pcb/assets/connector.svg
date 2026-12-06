@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80" width="60" height="80" fill="none">
+<defs>
+          <linearGradient id="pcb-metal" x2="1" y2="1">
+            <stop stop-color="var(--pcb-metal-light, #e5c494)" /><stop offset=".35" stop-color="var(--pcb-metal-mid, #96734b)" />
+            <stop offset=".65" stop-color="var(--pcb-metal-warm, #c7a375)" /><stop offset="1" stop-color="var(--pcb-metal-dark, #5d4935)" />
+          </linearGradient>
+          <linearGradient id="pcb-solder" x2=".8" y2="1">
+            <stop stop-color="var(--pcb-solder-light, #e0ddd0)" /><stop offset=".3" stop-color="var(--pcb-solder-mid, #77796e)" />
+            <stop offset=".6" stop-color="var(--pcb-solder-warm, #b5b5a7)" /><stop offset="1" stop-color="var(--pcb-solder-dark, #45483f)" />
+          </linearGradient>
+          <linearGradient id="pcb-package" x2="1" y2="1">
+            <stop stop-color="var(--pcb-package-light, #363936)" /><stop offset=".5" stop-color="var(--pcb-package-mid, #232624)" />
+            <stop offset="1" stop-color="var(--pcb-package-dark, #111413)" />
+          </linearGradient>
+          <linearGradient id="pcb-amber" x2="1" y2=".3">
+            <stop stop-color="#8c410e" /><stop offset=".3" stop-color="#f3a332" />
+            <stop offset=".6" stop-color="#e8911c" /><stop offset="1" stop-color="#79330b" />
+          </linearGradient>
+          <radialGradient id="pcb-led-light">
+            <stop stop-color="#ffe9ac" /><stop offset=".28" stop-color="#ffbd43" />
+            <stop offset="1" stop-color="#f08b16" stop-opacity="0" />
+          </radialGradient>
+        
+  <linearGradient id="through-fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="white" stop-opacity="0" />
+    <stop offset=".35" stop-color="white" stop-opacity=".45" />
+    <stop offset=".65" stop-color="white" />
+    <stop offset="1" stop-color="white" stop-opacity="0" />
+  </linearGradient>
+  <mask id="through-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="80">
+    <rect x="0" width="60" style="y: var(--pcb-band-y, -1000px); height: var(--pcb-band-height, 110px)" fill="url(#through-fade)" />
+  </mask>
+  <clipPath id="exposed-metal">
+    <path d="M15.5 10h5v25h-5z M15.5 45h5v25h-5z M39.5 10h5v25h-5z M39.5 45h5v25h-5z" />
+  </clipPath>
+</defs>
+<rect x="4" y="3" width="52" height="74" rx="3" fill="url(#pcb-package)" stroke="#3e4339" />
+<rect x="12" y="10" width="12" height="60" rx="1" fill="#121510" stroke="#414334" />
+<rect x="15.5" y="10" width="5" height="60" rx="1" fill="url(#pcb-metal)" />
+<rect x="36" y="10" width="12" height="60" rx="1" fill="#121510" stroke="#414334" />
+<rect x="39.5" y="10" width="5" height="60" rx="1" fill="url(#pcb-metal)" />
+<g class="pcb-through-glow" clip-path="url(#exposed-metal)" mask="url(#through-mask)">
+  <g style="opacity: var(--pcb-conductor-0, 0)">
+    <path d="M18 10V70" stroke="var(--pcb-glow-halo, #e68a35)" stroke-width="5" />
+    <path d="M18 10V70" stroke="var(--pcb-glow-core, #ffd28b)" stroke-width="2" />
+  </g>
+  <g style="opacity: var(--pcb-conductor-1, 0)">
+    <path d="M42 10V70" stroke="var(--pcb-glow-halo, #e68a35)" stroke-width="5" />
+    <path d="M42 10V70" stroke="var(--pcb-glow-core, #ffd28b)" stroke-width="2" />
+  </g>
+</g>
+<path d="M6 40H54" stroke="#373b31" stroke-width="10" />
+<path d="M8 37H52" stroke="#4b4f42" />
+</svg>

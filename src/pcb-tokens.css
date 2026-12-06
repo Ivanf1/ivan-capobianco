@@ -1,0 +1,21 @@
+:root {
+  --pcb-glow-core: #ffd28b;
+  --pcb-glow-halo: #e68a35;
+  --pcb-trace: #92603e;
+  --pcb-trace-width: 1.8;
+  --pcb-label: #97988b;
+  --pcb-label-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --pcb-marking: #62685b;
+  --pcb-shadow: #090b09;
+  --pcb-metal-light: #e5c494;
+  --pcb-metal-mid: #96734b;
+  --pcb-metal-warm: #c7a375;
+  --pcb-metal-dark: #5d4935;
+  --pcb-solder-light: #e0ddd0;
+  --pcb-solder-mid: #77796e;
+  --pcb-solder-warm: #b5b5a7;
+  --pcb-solder-dark: #45483f;
+  --pcb-package-light: #363936;
+  --pcb-package-mid: #232624;
+  --pcb-package-dark: #111413;
+}
