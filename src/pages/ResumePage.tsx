@@ -1,6 +1,6 @@
 import { about } from "../content/about";
 
-export default function About() {
+export default function ResumePage() {
   const groups = [
     { title: "Work experience", entries: about.experience },
     { title: "Education", entries: about.education },

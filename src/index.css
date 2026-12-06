@@ -21,6 +21,10 @@
   --text-section: clamp(2rem, 4vw, 3.052rem);
   --text-section--line-height: 1.12;
   --text-display: clamp(2rem, 6vw, 4.2rem);
+  --text-hero: clamp(2.5rem, 6vw, 7rem);
+  --text-hero--line-height: 1.02;
+  --text-editorial: clamp(2.25rem, 4.5vw, 5rem);
+  --text-editorial--line-height: 1.05;
   --text-display--line-height: 1.08;
   --text-meta: 0.8125rem;
   --text-brand: 0.9375rem;
@@ -31,6 +35,13 @@
   --container-detail: 38.75rem;
   --spacing-rail: var(--pcb-rail-column-width);
   --spacing-model-stage: clamp(28rem, 76svh, 56rem);
+  --spacing-hero: calc(100svh - var(--site-header-height, 4.5rem));
+}
+
+.hero-portrait {
+  background: radial-gradient(ellipse at 60% 50%, #ce8b6412, transparent 70%);
+  mask-image: linear-gradient(to right, transparent, black 25%), linear-gradient(to bottom, transparent, black 15%, black 80%, transparent);
+  mask-composite: intersect;
 }
 
 @utility bg-board {
@@ -38,6 +49,12 @@
 }
 @utility grid-cols-background {
   grid-template-columns: minmax(7.5rem, 0.7fr) 2fr;
+}
+@utility grid-cols-hero {
+  grid-template-columns: 3fr 2fr;
+}
+@utility grid-cols-project-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 2rem;
 }
 
 .pcb-edges {

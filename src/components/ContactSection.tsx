@@ -5,9 +5,9 @@ export default function ContactSection() {
       className="scroll-mt-8 py-20 max-rail:py-14"
       aria-labelledby="contact-title"
     >
-      <p className="mb-5 text-xs tracking-eyebrow text-accent">Contact</p>
-      <h2 id="contact-title" className="text-section tracking-heading">
-        Let’s talk.
+      <p className="mb-5 font-mono text-xs uppercase tracking-eyebrow text-accent">02 / Get in touch</p>
+      <h2 id="contact-title" className="text-editorial tracking-heading">
+        Let’s build<br />something that matters.
       </h2>
       <p className="mt-6 max-w-copy leading-body text-muted">
         Have a project in mind? I’d love to hear about it.

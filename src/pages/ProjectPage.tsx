@@ -1,5 +1,5 @@
 import type { Project } from "../content/projects";
-import RaspbotViewer from "./RaspbotViewer";
+import RaspbotViewer from "../components/RaspbotViewer";
 
 export default function ProjectPage({ project }: { project: Project }) {
   const isRaspbot = project.slug === "raspbot";
