@@ -9,6 +9,9 @@
   --color-ink: #eeeae2;
   --color-muted: #aaa9a2;
   --color-accent: #ce8b64;
+  --color-paper: #e7e4dc;
+  --color-paper-ink: #232723;
+  --color-paper-muted: #565c54;
   --color-border: #ffffff18;
   --color-border-strong: #ffffff22;
   --color-perforation: #ffffff2d;
@@ -36,6 +39,10 @@
   --spacing-rail: var(--pcb-rail-column-width);
   --spacing-model-stage: clamp(28rem, 76svh, 56rem);
   --spacing-hero: calc(100svh - var(--site-header-height, 4.5rem));
+}
+
+.resume-wash {
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-accent) 9%, transparent) 35%, color-mix(in srgb, var(--color-accent) 9%, transparent) 65%, transparent);
 }
 
 .hero-portrait {

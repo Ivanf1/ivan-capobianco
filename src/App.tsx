@@ -34,10 +34,20 @@ export default function App() {
             <SiteHeader />
 
             <main id="main" className="grow">
-              {isHome ? <HomePage /> : isResume ? <ResumePage /> : project ? <ProjectPage project={project} /> : <NotFoundPage />}
+              {isHome ? (
+                <HomePage />
+              ) : isResume ? (
+                <ResumePage />
+              ) : project ? (
+                <ProjectPage project={project} />
+              ) : (
+                <NotFoundPage />
+              )}
             </main>
 
-            <footer className="border-t border-border py-6 text-sm text-muted">Ivan Capobianco</footer>
+            <footer className="border-t border-border py-6 text-sm text-muted">
+              Ivan Capobianco
+            </footer>
           </div>
         </div>
       </PageTransition>

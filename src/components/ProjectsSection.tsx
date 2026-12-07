@@ -6,13 +6,9 @@ import { useState } from "react";
 export default function ProjectsSection() {
   const [activeProject, setActiveProject] = useState<string | null>(null);
   return (
-    <section
-      id="projects"
-      className="scroll-mt-8 py-20 max-rail:py-14"
-      aria-labelledby="projects-title"
-    >
-      <div className="mt-12">
-        {projects.map((project, index) => (
+    <section id="projects" className="scroll-mt-8 py-16 sm:py-40" aria-label="Selected projects">
+      <div>
+        {projects.map((project) => (
           <Reveal key={project.slug}>
             <div
               onMouseEnter={() => project.previewImage && setActiveProject(project.slug)}
@@ -24,7 +20,7 @@ export default function ProjectsSection() {
             >
               <a
                 href={`/projects/${project.slug}`}
-                className="group relative isolate grid overflow-hidden border-b border-border-strong py-12 transition-colors hover:border-accent motion-reduce:transition-none max-rail:py-10 lg:grid-cols-project-row lg:items-start"
+                className="group relative isolate grid overflow-hidden border-b border-border-strong py-8 transition-colors hover:border-accent motion-reduce:transition-none lg:grid-cols-project-row lg:items-start"
               >
                 {project.previewImage && (
                   <motion.div
@@ -44,12 +40,10 @@ export default function ProjectsSection() {
                       alt=""
                       className="size-full object-cover opacity-35"
                     />
-                    <span className="absolute inset-0 bg-linear-to-r from-surface/90 via-surface/60 to-surface/25" />
+                    <span className="absolute inset-0 bg-gradient-to-r from-surface/90 via-surface/60 to-surface/25" />
                   </motion.div>
                 )}
-                <p className="relative z-10 font-mono text-xs text-muted">
-                  0{index + 1} / {project.category}
-                </p>
+                <p className="relative z-10 font-mono text-xs text-muted">{project.category}</p>
                 <div className="relative z-10">
                   <h3 className="text-subheading tracking-heading group-hover:text-accent sm:text-section">
                     {project.title}

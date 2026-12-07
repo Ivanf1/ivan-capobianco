@@ -1,11 +1,39 @@
 export default function ResumePreview() {
   return (
-    <section aria-labelledby="resume-preview-title" className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-      <div className="max-w-copy">
-        <h2 id="resume-preview-title" className="text-entry font-medium">A little more about me.</h2>
-        <p className="mt-2 leading-body text-muted">Computer engineering, robotics, and connected systems. Explore my experience, education, and certifications.</p>
+    <section
+      aria-labelledby="resume-preview-title"
+      className="relative isolate py-16 text-ink sm:py-40"
+    >
+      <div
+        aria-hidden="true"
+        className="resume-wash pointer-events-none absolute inset-y-0 -inset-x-4 -z-10 rail:-inset-x-6"
+      />
+      <p className="mb-5 font-mono text-xs uppercase tracking-eyebrow text-accent">
+        Behind the work
+      </p>
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-copy">
+          <h2 id="resume-preview-title" className="text-section font-medium tracking-heading">
+            A little more about me.
+          </h2>
+          <p className="mt-6 leading-body text-muted">
+            Computer engineering, robotics, and connected systems. Explore my experience, education,
+            and certifications.
+          </p>
+        </div>
+        <a
+          href="/resume"
+          className="group flex shrink-0 items-center justify-between gap-10 self-start border-b border-accent pb-3 text-lg font-medium text-accent transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent motion-reduce:transition-none lg:self-end"
+        >
+          View my résumé{" "}
+          <span
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transform-none"
+          >
+            ↗
+          </span>
+        </a>
       </div>
-      <a href="/resume" className="shrink-0 text-accent underline underline-offset-4 hover:text-ink">View my résumé <span aria-hidden="true">↗</span></a>
     </section>
   );
 }
