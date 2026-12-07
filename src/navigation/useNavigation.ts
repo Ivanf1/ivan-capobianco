@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
 export type Navigation = {
   href: string;
@@ -30,18 +32,50 @@ export default function useNavigation() {
   const [navigation, setNavigation] = useState(readLocation);
   const pending = useRef<Navigation | null>(null);
   const displayedPath = useRef(navigation.path);
+  const scroller = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const configure = () => {
+      scroller.current?.destroy();
+      scroller.current = preference.matches ? null : new Lenis({
+        autoRaf: true,
+        lerp: 0.1,
+        syncTouch: false,
+        anchors: false, // The router owns history and anchor navigation.
+        prevent: (node) => node.tagName === "CANVAS",
+      });
+      if (pending.current) scroller.current?.stop();
+    };
+    configure();
+    preference.addEventListener("change", configure);
+    return () => {
+      preference.removeEventListener("change", configure);
+      scroller.current?.destroy();
+      scroller.current = null;
+    };
+  }, []);
 
   // Called by the incoming page's layout effect, NOT when the URL first changes.
   // AnimatePresence keeps the outgoing page mounted throughout its exit animation.
   const pageMounted = useCallback((incoming: Navigation) => {
     if (pending.current !== incoming) return;
+    const lenis = scroller.current;
+    lenis?.resize();
+    lenis?.start();
+    const scrollTo = (top: number, smooth = false) => {
+      if (lenis) lenis.scrollTo(top, { immediate: !smooth, force: true });
+      else window.scrollTo({ top, left: 0, behavior: smooth ? "smooth" : "instant" });
+    };
     if (incoming.kind === "pop") {
-      window.scrollTo({ top: incoming.scrollY, left: 0, behavior: "instant" });
+      scrollTo(incoming.scrollY);
     } else {
       const target = hashTarget(incoming.hash);
       const smooth = incoming.samePage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (target) target.scrollIntoView({ behavior: smooth ? "smooth" : "instant" });
-      else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (target) {
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        scrollTo(target.getBoundingClientRect().top + window.scrollY - margin, smooth);
+      } else scrollTo(0, smooth);
     }
     displayedPath.current = incoming.path;
     pending.current = null;
@@ -61,6 +95,8 @@ export default function useNavigation() {
     rememberScroll();
 
     const startNavigation = (incoming: Navigation) => {
+      // Cancel wheel inertia before the outgoing page exits or history is restored.
+      scroller.current?.stop();
       pending.current = incoming;
       setNavigation(incoming);
     };
