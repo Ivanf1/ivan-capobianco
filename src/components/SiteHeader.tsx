@@ -1,12 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 export default function SiteHeader() {
   const header = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => {
-      document.documentElement.style.setProperty("--site-header-height", `${entry.target.getBoundingClientRect().height}px`);
-    });
-    if (header.current) observer.observe(header.current);
+  useLayoutEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    const measure = () => document.documentElement.style.setProperty("--site-header-height", `${element.getBoundingClientRect().height}px`);
+    // Establish the hero height before the parent restores scroll on page mount.
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
     return () => { observer.disconnect(); document.documentElement.style.removeProperty("--site-header-height"); };
   }, []);
   return (

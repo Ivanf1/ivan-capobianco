@@ -5,7 +5,7 @@ export default function ProjectPage({ project }: { project: Project }) {
   const isRaspbot = project.slug === "raspbot";
   return (
     <article className={isRaspbot ? "py-6 rail:py-8" : "py-14 rail:py-20"}>
-      <a href="/#projects" className="text-sm text-muted hover:text-ink">
+      <a href="/#projects" data-back-to="/" className="text-sm text-muted hover:text-ink">
         ← All projects
       </a>
       <header className={isRaspbot ? "mt-6 text-center" : "mt-10 border-b border-border pb-10"}>
