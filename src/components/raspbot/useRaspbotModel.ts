@@ -3,8 +3,8 @@ import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { raspbotAssemblies } from "../../content/raspbot-model";
-import { applyRaspbotMaterials } from "../../content/raspbot-materials";
+import { raspbotAssemblies, raspbotExplosionScale } from "./raspbot-model";
+import { applyRaspbotMaterials } from "./raspbot-materials";
 
 const modelUrl = "/models/raspbot.glb";
 const dracoLoader = new DRACOLoader();
@@ -69,6 +69,12 @@ export function useRaspbotModel({
     if (!group) return;
     onStatus("Preparing assemblies…");
 
+    // React may replay layout effects; always measure the untransformed, assembled model.
+    group.position.set(0, 0, 0);
+    group.rotation.set(0, 0, 0);
+    group.scale.setScalar(1);
+    group.updateMatrixWorld(true);
+
     const bounds = new THREE.Box3().setFromObject(model);
     const modelSize = bounds.getSize(new THREE.Vector3());
     const scale = 2 / Math.max(modelSize.x, modelSize.y, modelSize.z);
@@ -83,7 +89,7 @@ export function useRaspbotModel({
       const origin = object.position.clone();
       const destination = object
         .getWorldPosition(new THREE.Vector3())
-        .add(new THREE.Vector3(...definition.offset));
+        .add(new THREE.Vector3(...definition.offset).multiplyScalar(raspbotExplosionScale));
       const delta = object.parent.worldToLocal(destination).sub(origin);
       modelParts.push({ object, origin, delta });
     });
@@ -97,6 +103,11 @@ export function useRaspbotModel({
     if (!motionPreference.matches) play();
 
     return () => {
+      for (const { object, origin } of modelParts) object.position.copy(origin);
+      group.position.set(0, 0, 0);
+      group.rotation.set(0, 0, 0);
+      group.scale.setScalar(1);
+      group.updateMatrixWorld(true);
       disposeModelMaterials(model);
       parts.current = [];
     };

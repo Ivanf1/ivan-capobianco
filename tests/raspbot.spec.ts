@@ -40,6 +40,29 @@ test("failed model request leaves the project readable", async ({ page }) => {
   await expect(page.getByRole("slider")).toBeDisabled();
 });
 
+test("explosion spacing is consistent on direct and in-app entry", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/projects/raspbot");
+
+  const slider = page.getByRole("slider");
+  await expect(slider).toBeEnabled({ timeout: 60000 });
+  await slider.fill("100");
+  await page.waitForTimeout(100);
+  const directEntry = await page.locator("canvas").screenshot();
+
+  await page.getByRole("link", { name: "Ivan Capobianco — home" }).click();
+  const projectLink = page
+    .getByRole("link")
+    .filter({ has: page.getByRole("heading", { name: "Raspbot", exact: true }) });
+  await projectLink.click();
+  await expect(slider).toBeEnabled({ timeout: 60000 });
+  await slider.fill("100");
+  await page.waitForTimeout(100);
+
+  expect(await page.locator("canvas").screenshot()).toEqual(directEntry);
+});
+
 test("automatically reveals once and manual interaction stops replay", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 1000 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -61,4 +84,30 @@ test("automatically reveals once and manual interaction stops replay", async ({ 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(slider).toHaveValue("0");
   await expect(page.getByRole("button", { name: "Stop animation" })).toHaveCount(0);
+});
+
+test("wheel scrolling over the model canvas continues smoothly to the top", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/projects/raspbot");
+  await expect(page.getByRole("button", { name: "Replay reveal" })).toBeEnabled({
+    timeout: 60000,
+  });
+
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  const bottom = await page.evaluate(() => window.scrollY);
+  const canvas = await page.locator("canvas").boundingBox();
+  expect(canvas).not.toBeNull();
+  const viewportHeight = await page.evaluate(() => window.innerHeight);
+  const visibleTop = Math.max(0, canvas!.y);
+  const visibleBottom = Math.min(viewportHeight, canvas!.y + canvas!.height);
+  expect(visibleBottom).toBeGreaterThan(visibleTop);
+
+  await page.mouse.move(canvas!.x + canvas!.width / 2, (visibleTop + visibleBottom) / 2);
+  await page.mouse.wheel(0, -1800);
+  await page.waitForTimeout(100);
+  const afterInitialWheel = await page.evaluate(() => window.scrollY);
+  expect(afterInitialWheel).toBeLessThan(bottom);
+  expect(afterInitialWheel).toBeGreaterThan(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBeLessThan(2);
 });

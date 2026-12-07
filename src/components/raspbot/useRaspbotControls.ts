@@ -4,6 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, type ComponentRef } from "reac
 import * as THREE from "three";
 import type { AssemblyPart } from "./useRaspbotModel";
 
+const revealPauseMs = 900; // How long the assembled model waits before moving.
+const revealDurationMs = 3600; // How long the reveal takes to finish.
+const revealCameraTurnRadians = 0.28; // Horizontal camera orbit during the reveal, in radians.
+const revealCameraTiltRadians = 0.24; // Vertical camera orbit during the reveal, in radians.
+
 type MutableRef<T> = { current: T };
 
 type AnimationState = {
@@ -43,10 +48,7 @@ export function useRaspbotControls({
   const gl = useThree((state) => state.gl);
   const size = useThree((state) => state.size);
   const invalidate = useThree((state) => state.invalidate);
-  const motionPreference = useMemo(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)"),
-    [],
-  );
+  const motionPreference = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)"), []);
   const timeline = useRef<AnimationState>({
     playing: false,
     inView: false,
@@ -85,9 +87,7 @@ export function useRaspbotControls({
       for (const x of [bounds.min.x, bounds.max.x])
         for (const y of [bounds.min.y, bounds.max.y])
           for (const z of [bounds.min.z, bounds.max.z]) {
-            const corner = new THREE.Vector3(x, y, z)
-              .applyMatrix4(object.matrixWorld)
-              .sub(center);
+            const corner = new THREE.Vector3(x, y, z).applyMatrix4(object.matrixWorld).sub(center);
             const depth = corner.dot(direction);
             distance = Math.max(
               distance,
@@ -155,10 +155,7 @@ export function useRaspbotControls({
     (angle: number) => {
       stop();
       const target = controls.current?.target ?? new THREE.Vector3();
-      const offset = camera.position
-        .clone()
-        .sub(target)
-        .applyAxisAngle(camera.up, angle);
+      const offset = camera.position.clone().sub(target).applyAxisAngle(camera.up, angle);
       camera.position.copy(target).add(offset);
       controls.current?.update();
       invalidate();
@@ -226,14 +223,19 @@ export function useRaspbotControls({
     }
 
     state.elapsed += delta * 1000;
-    const t = THREE.MathUtils.clamp((state.elapsed - 900) / 3600, 0, 1);
+    const t = THREE.MathUtils.clamp(
+      (state.elapsed - revealPauseMs) / revealDurationMs,
+      0,
+      1,
+    );
+    // Smootherstep eases the reveal in and out; replace this curve to change the animation feel.
     const eased = t * t * t * (t * (t * 6 - 15) + 10);
     const target = controls.current?.target ?? new THREE.Vector3();
     const startOrbit = state.startOrbit;
     if (!startOrbit) return;
     const orbit = startOrbit.clone();
-    orbit.theta = startOrbit.theta + eased * 0.28;
-    orbit.phi = startOrbit.phi + eased * 0.24;
+    orbit.theta = startOrbit.theta + eased * revealCameraTurnRadians;
+    orbit.phi = startOrbit.phi + eased * revealCameraTiltRadians;
     camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(orbit));
     explode(eased);
 

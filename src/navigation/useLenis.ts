@@ -10,6 +10,7 @@ export default function useLenis(pending: MutableRef<Navigation | null>) {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const configure = () => {
       scroller.current?.destroy();
+      // Keep wheel scrolling under Lenis over the canvas too; OrbitControls zoom is disabled.
       scroller.current = preference.matches
         ? null
         : new Lenis({
@@ -17,7 +18,6 @@ export default function useLenis(pending: MutableRef<Navigation | null>) {
             lerp: 0.1,
             syncTouch: false,
             anchors: false,
-            prevent: (node) => node.tagName === "CANVAS",
           });
       if (pending.current) scroller.current?.stop();
     };

@@ -1,6 +1,12 @@
-// Offsets are in normalized viewer units, not Fusion millimeters.
-// Keep related parts together; these are presentation offsets, not assembly instructions.
-export const raspbotAssemblies: Record<string, { label: string; offset: [number, number, number] }> = {
+// Global spacing: 0 keeps parts assembled, 1 uses full offsets, and larger values spread them farther.
+export const raspbotExplosionScale = 0.6;
+
+// Each offset is [X, Y, Z] in normalized viewer units (horizontal, vertical, depth), not Fusion millimeters.
+// Adjust an individual tuple to change that part's direction or spacing; these are presentation offsets, not assembly instructions.
+export const raspbotAssemblies: Record<
+  string,
+  { label: string; offset: [number, number, number] }
+> = {
   bottom: { label: "Bottom chassis", offset: [0, -0.5, 0] },
   top: { label: "Top chassis", offset: [0, 0.65, 0] },
   camera_mount: { label: "Camera mount", offset: [-0.65, 0, 0] },
