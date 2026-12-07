@@ -37,7 +37,7 @@ export default function ResumePreview() {
             View my résumé{" "}
             <span
               aria-hidden="true"
-              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transform-none"
+              className="transition-transform duration-300 group-hover:-translate-y-[0.25em] group-hover:translate-x-[0.25em] motion-reduce:transform-none"
             >
               ↗
             </span>
