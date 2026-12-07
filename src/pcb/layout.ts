@@ -1,4 +1,17 @@
+import { board } from "./model.ts";
 import type { Connection, Placement, Rail } from "./model.ts";
+import { mountDefinition } from "./components/mount.ts";
+
+export const mountingPointScale = 1.4;
+
+const mountingPoint = (id: string, anchor: "top" | "bottom", offset: number): Placement => ({
+  id,
+  kind: "mount",
+  x: board.width / 2 - (mountDefinition.width * mountingPointScale) / 2,
+  y: { mode: "anchor", anchor, offset },
+  scale: mountingPointScale,
+});
+
 const viaRatio = (id: string, x: number, value: number): Placement => ({
   id,
   kind: "via",
@@ -17,12 +30,7 @@ const wire = (id: string, from: string, to: string, lane?: number): Connection =
 export const rails: Record<"left" | "right", Rail> = {
   left: {
     components: [
-      {
-        id: "mount-left-top",
-        kind: "mount",
-        x: 23,
-        y: { mode: "anchor", anchor: "top", offset: 23 },
-      },
+      mountingPoint("mount-left-top", "top", 23),
       {
         id: "D1",
         kind: "led",
@@ -33,12 +41,7 @@ export const rails: Record<"left" | "right", Rail> = {
       },
       { id: "R1", kind: "resistor", x: 39, y: 262, label: "R1", labelPosition: "right" },
       { id: "U1", kind: "chip", x: 20, y: 692, label: "U1" },
-      {
-        id: "mount-left-bottom",
-        kind: "mount",
-        x: 23,
-        y: { mode: "anchor", anchor: "bottom", offset: 23 },
-      },
+      mountingPoint("mount-left-bottom", "bottom", 23),
       viaRatio("input", 24, 0.06),
       viaRatio("supply", 35, 0.45),
       viaRatio("return", 72, 0.52),
@@ -56,18 +59,8 @@ export const rails: Record<"left" | "right", Rail> = {
   },
   right: {
     components: [
-      {
-        id: "mount-right-top",
-        kind: "mount",
-        x: 75,
-        y: { mode: "anchor", anchor: "top", offset: 23 },
-      },
-      {
-        id: "mount-right-bottom",
-        kind: "mount",
-        x: 75,
-        y: { mode: "anchor", anchor: "bottom", offset: 23 },
-      },
+      mountingPoint("mount-right-top", "top", 23),
+      mountingPoint("mount-right-bottom", "bottom", 23),
       {
         id: "SW1",
         kind: "switch",

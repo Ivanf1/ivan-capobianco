@@ -54,6 +54,16 @@
 @utility bg-board {
   background: var(--color-surface);
 }
+@layer components {
+  .site-gutter {
+    padding-inline: 1rem;
+  }
+}
+@variant rail {
+  .site-gutter {
+    padding-inline: calc(var(--pcb-rail-column-width) + 1.5rem);
+  }
+}
 @utility grid-cols-background {
   grid-template-columns: minmax(7.5rem, 0.7fr) 2fr;
 }

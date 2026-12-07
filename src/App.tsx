@@ -22,7 +22,7 @@ export default function App() {
   return (
     <AnimatePresence mode="wait">
       <PageTransition key={path} navigation={navigation} onMount={pageMounted}>
-        <div id="home" className="relative isolate min-h-svh bg-board rail:px-rail">
+        <div id="home" className="relative isolate min-h-svh bg-board">
           <a
             className="absolute left-4 top-2 z-10 -translate-y-full bg-surface p-2 focus:translate-y-0"
             href="#main"
@@ -30,10 +30,10 @@ export default function App() {
             Skip to content
           </a>
           {isHome && <PcbEdges />}
-          <div className="relative mx-auto flex min-h-svh w-full flex-col px-4 rail:px-6">
+          <div className="relative mx-auto flex min-h-svh w-full flex-col">
             <SiteHeader />
 
-            <main id="main" className="grow">
+            <main id="main" className="site-gutter grow">
               {isHome ? (
                 <HomePage />
               ) : isResume ? (
@@ -45,7 +45,7 @@ export default function App() {
               )}
             </main>
 
-            <footer className="border-t border-border py-6 text-sm text-muted">
+            <footer className="site-gutter border-t border-border py-6 text-sm text-muted">
               Ivan Capobianco
             </footer>
           </div>

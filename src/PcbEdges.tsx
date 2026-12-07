@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, useId } from "react";
+import { useLayoutEffect, useRef, useState, useId } from "react";
 import type { CSSProperties } from "react";
 import { artwork, scopeArtwork } from "./pcb/artwork";
 import { definitions, board } from "./pcb/model";
 import type { ResolvedPlacement } from "./pcb/model";
-import { rails } from "./pcb/layout";
+import { mountingPointScale, rails } from "./pcb/layout";
 import { routeRail } from "./pcb/routing";
 import { componentGlow, conductorBand, glowPosition } from "./pcb/glow";
 import { useScrollProgress } from "./pcb/useScrollProgress";
@@ -80,18 +80,30 @@ export function PcbComponent({
 export default function PcbEdges() {
   const container = useRef<HTMLDivElement>(null);
   const [railHeight, setRailHeight] = useState(board.height);
+  const [topMountY, setTopMountY] = useState<number | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = container.current;
     if (!element) return;
+    const header = element.parentElement?.querySelector("header");
+    const brand = header?.querySelector("a");
     const resize = () => {
-      const width = element.querySelector("svg")?.getBoundingClientRect().width ?? board.width;
+      const width = element.querySelector("svg")?.getBoundingClientRect().width || board.width;
       setRailHeight(
         Math.max(board.height, (element.getBoundingClientRect().height * board.width) / width),
       );
+      if (header && brand) {
+        const headerBounds = header.getBoundingClientRect();
+        const brandBounds = brand.getBoundingClientRect();
+        const brandCenter = brandBounds.top - headerBounds.top + brandBounds.height / 2;
+        const viewBoxScale = board.width / width;
+        const mountHeight = definitions.mount.height * mountingPointScale;
+        setTopMountY(brandCenter * viewBoxScale - mountHeight / 2);
+      }
     };
     const observer = new ResizeObserver(resize);
     observer.observe(element);
+    if (header) observer.observe(header);
     window.addEventListener("resize", resize);
     resize();
     return () => {
@@ -109,9 +121,19 @@ export default function PcbEdges() {
       {(["left", "right"] as const).map((side) => {
         const rail = {
           ...rails[side],
-          components: rails[side].components.map((component) =>
-            resolvePlacement(component, railHeight),
-          ),
+          components: rails[side].components.map((component) => {
+            const resolved = resolvePlacement(component, railHeight);
+            if (
+              component.kind === "mount" &&
+              typeof component.y !== "number" &&
+              component.y.mode === "anchor" &&
+              component.y.anchor === "top" &&
+              topMountY !== null
+            ) {
+              return { ...resolved, y: topMountY };
+            }
+            return resolved;
+          }),
         };
         const result = routeRail(rail, railHeight);
         if (import.meta.env.DEV && result.issues.length)
