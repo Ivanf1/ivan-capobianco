@@ -20,7 +20,7 @@ export default function App() {
     document.title = `${isHome ? "Robotics & embedded systems" : isResume ? "Résumé" : (project?.title ?? "Page not found")} — Ivan Capobianco`;
   }, [isHome, isResume, project]);
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <AnimatePresence mode="wait">
       <PageTransition key={path} navigation={navigation} onMount={pageMounted}>
         <div id="home" className="relative isolate min-h-svh bg-board rail:px-rail">
           <a

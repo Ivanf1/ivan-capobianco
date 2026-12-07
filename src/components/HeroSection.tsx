@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 // Set this to a portrait asset URL when the photograph is ready.
@@ -14,6 +15,7 @@ export default function HeroSection() {
       ease: [0.22, 1, 0.36, 1] as const,
     },
   });
+  let wordIndex = 0;
 
   return (
     <section
@@ -30,19 +32,29 @@ export default function HeroSection() {
         <h1 id="intro-title" className="text-hero font-semibold tracking-heading">
           {["I build robots", "& connected", "systems."].map((line, index) => (
             <span key={line} className="block overflow-hidden pb-2">
-              <motion.span
-                {...reveal(0.2 + index * 0.12)}
-                className={index === 2 ? "block text-accent" : "block"}
-              >
-                {line}
-              </motion.span>
+              {line.split(" ").map((word, wordIndexInLine) => {
+                const delay = 0.16 + wordIndex++ * 0.09;
+                return (
+                  <Fragment key={`${index}-${wordIndexInLine}`}>
+                    <span className="inline-block overflow-hidden pb-1 align-bottom">
+                      <motion.span
+                        {...reveal(delay)}
+                        className={index === 2 ? "inline-block text-accent" : "inline-block"}
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                    {" "}
+                  </Fragment>
+                );
+              })}
             </span>
           ))}
         </h1>
-        <motion.p {...reveal(0.65)} className="mt-6 max-w-sm text-lg leading-relaxed text-muted">
+        <motion.p {...reveal(0.85)} className="mt-6 max-w-sm text-lg leading-relaxed text-muted">
           From designing the hardware to writing the software that makes it work.
         </motion.p>
-        <motion.div {...reveal(0.8)} className="mt-10">
+        <motion.div {...reveal(1)} className="mt-10">
           <a
             className="group inline-flex items-center gap-4 border-b border-accent pb-2 text-accent transition-colors hover:text-ink"
             href="#projects"

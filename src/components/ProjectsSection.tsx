@@ -44,12 +44,18 @@ export default function ProjectsSection() {
                     <span className="absolute inset-0 bg-gradient-to-r from-surface/90 via-surface/60 to-surface/25" />
                   </motion.div>
                 )}
-                <p className="relative z-10 font-mono text-xs text-muted">{project.category}</p>
+                <Reveal delay={0.08} className="relative z-10">
+                  <p className="font-mono text-xs text-muted">{project.category}</p>
+                </Reveal>
                 <div className="relative z-10">
-                  <h3 className="text-subheading tracking-heading group-hover:text-accent sm:text-section">
-                    {project.title}
-                  </h3>
-                  <p className="mt-4 max-w-copy leading-body text-muted">{project.summary}</p>
+                  <Reveal delay={0.16}>
+                    <h3 className="text-subheading tracking-heading group-hover:text-accent sm:text-section">
+                      {project.title}
+                    </h3>
+                  </Reveal>
+                  <Reveal delay={0.24}>
+                    <p className="mt-4 max-w-copy leading-body text-muted">{project.summary}</p>
+                  </Reveal>
                 </div>
                 <span
                   className="relative z-10 text-2xl text-accent lg:justify-self-end"
