@@ -7,10 +7,11 @@ export default function ProjectsSection() {
   const [activeProject, setActiveProject] = useState<string | null>(null);
   return (
     <section id="projects" className="scroll-mt-8 py-16 sm:py-40" aria-label="Selected projects">
-      <div>
+      <div className="grid auto-rows-fr">
         {projects.map((project) => (
-          <Reveal key={project.slug}>
+          <Reveal key={project.slug} className="h-full">
             <div
+              className="h-full"
               onMouseEnter={() => project.previewImage && setActiveProject(project.slug)}
               onMouseLeave={() => setActiveProject(null)}
               onFocus={() => project.previewImage && setActiveProject(project.slug)}
@@ -20,7 +21,7 @@ export default function ProjectsSection() {
             >
               <a
                 href={`/projects/${project.slug}`}
-                className="group relative isolate grid overflow-hidden border-b border-border-strong py-8 transition-colors hover:border-accent motion-reduce:transition-none lg:grid-cols-project-row lg:items-start"
+                className="group relative isolate grid h-full content-center gap-5 overflow-hidden border-b border-border-strong py-8 transition-colors hover:border-accent motion-reduce:transition-none lg:grid-cols-project-row lg:items-start"
               >
                 {project.previewImage && (
                   <motion.div
