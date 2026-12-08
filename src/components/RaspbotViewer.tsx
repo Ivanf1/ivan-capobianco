@@ -13,7 +13,7 @@ export default function RaspbotViewer() {
           fallback={
             <div className="relative h-model-stage">
               <img
-                src="/models/raspbot-preview.png"
+                src="/models/raspbot-wheels-preview.png"
                 alt="Assembled Raspbot chassis"
                 className="size-full object-contain opacity-40"
               />

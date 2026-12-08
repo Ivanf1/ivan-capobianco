@@ -10,7 +10,8 @@ from pathlib import Path
 from mathutils import Matrix
 from math import pi
 
-source, destination = map(Path, sys.argv[sys.argv.index("--") + 1:])
+arguments = sys.argv[sys.argv.index("--") + 1:]
+source, destination = map(Path, arguments[:2])
 if destination.exists():
     raise RuntimeError(f"Refusing to overwrite {destination}; choose a new output path.")
 bpy.ops.object.select_all(action="SELECT")
@@ -19,8 +20,13 @@ bpy.ops.import_scene.fbx(filepath=str(source))
 roots = [obj for obj in bpy.context.scene.objects if obj.parent is None]
 assert len(roots) == 1, "Expected one assembly root"
 root = roots[0]
+joint_audit = None
+if len(arguments) == 3:
+    sys.path.insert(0, str(Path(__file__).parent))
+    from raspbot_joints import prepare
+    joint_audit = prepare(root, Path(arguments[2]))
 groups = list(root.children)
-assert len(groups) == 14, "Review changed assembly hierarchy before converting"
+assert len(groups) == (61 if joint_audit is not None else 14), "Review changed assembly hierarchy before converting"
 for obj in bpy.context.scene.objects:
     # Fusion instances may share mesh data across assemblies. Joining must not
     # mutate geometry that is still referenced by another assembly.
@@ -66,7 +72,7 @@ for group in groups:
     for obj in list(group.children_recursive):
         if obj != joined:
             bpy.data.objects.remove(obj, do_unlink=True)
-    group.name = group.name.replace(":1", "")
+    group.name = group.get("assembly", group.name.replace(":1", ""))
     group["assembly"] = group.name
     report.append({"name": group.name, "sourceMeshes": len(meshes), "triangles": triangles,
                    "bounds": after, "materials": len(joined.data.materials)})
@@ -78,5 +84,7 @@ bpy.ops.export_scene.gltf(filepath=str(destination), export_format="GLB",
                           export_draco_mesh_compression_enable=True,
                           export_draco_mesh_compression_level=6)
 destination.with_suffix(".report.json").write_text(json.dumps(report, indent=2))
+if joint_audit is not None:
+    destination.with_suffix(".joints-report.json").write_text(json.dumps(joint_audit, indent=2))
 print("ASSEMBLY_REPORT", json.dumps(report))
 print("OUTPUT_BYTES", destination.stat().st_size)

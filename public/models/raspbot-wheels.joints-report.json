@@ -1,0 +1,342 @@
+[
+  {
+    "name": "fastener_01",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):6",
+    "owner": "bottom",
+    "direction": [
+      0.0,
+      1.0,
+      -0.0
+    ]
+  },
+  {
+    "name": "fastener_02",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):3",
+    "owner": "bottom",
+    "direction": [
+      0.0,
+      1.0,
+      -0.0
+    ]
+  },
+  {
+    "name": "fastener_03",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):4",
+    "owner": "bottom",
+    "direction": [
+      0.0,
+      1.0,
+      -0.0
+    ]
+  },
+  {
+    "name": "fastener_04",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):5",
+    "owner": "bottom",
+    "direction": [
+      0.0,
+      1.0,
+      -0.0
+    ]
+  },
+  {
+    "name": "fastener_05",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:2",
+    "owner": "raspberry_pi_5",
+    "direction": [
+      -0.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_06",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):1",
+    "owner": "bottom",
+    "direction": [
+      0.0,
+      1.0,
+      -0.0
+    ]
+  },
+  {
+    "name": "fastener_07",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:1",
+    "owner": "raspberry_pi_5",
+    "direction": [
+      -0.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_08",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):2",
+    "owner": "bottom",
+    "direction": [
+      0.0,
+      1.0,
+      -0.0
+    ]
+  },
+  {
+    "name": "fastener_09",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:4",
+    "owner": "raspberry_pi_5",
+    "direction": [
+      -0.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_10",
+    "fusionPath": "screws:1+92000A105_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:3",
+    "owner": "raspberry_pi_5",
+    "direction": [
+      -0.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_11",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):8",
+    "owner": "side_mount_front_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_12",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):4",
+    "owner": "side_mount_rear_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_13",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:7",
+    "owner": "side_mount_rear_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_14",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:3",
+    "owner": "side_mount_front_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_15",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:5",
+    "owner": "side_mount_rear_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_16",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):5",
+    "owner": "side_mount_front_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_17",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:2",
+    "owner": "side_mount_front_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_18",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:8",
+    "owner": "side_mount_rear_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_19",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):7",
+    "owner": "side_mount_front_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_20",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:1",
+    "owner": "side_mount_front_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_21",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):6",
+    "owner": "side_mount_front_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_22",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):1",
+    "owner": "side_mount_rear_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_23",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:4",
+    "owner": "side_mount_front_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_24",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws:6",
+    "owner": "side_mount_rear_left",
+    "direction": [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "name": "fastener_25",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):2",
+    "owner": "side_mount_rear_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_26",
+    "fusionPath": "screws:1+92000A118_Passivated 18-8 Stainless Steel Pan Head Phillips Screws (1):3",
+    "owner": "side_mount_rear_right",
+    "direction": [
+      0.0,
+      -0.0,
+      -1.0
+    ]
+  },
+  {
+    "name": "fastener_27",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:4",
+    "owner": "oled_assembly",
+    "direction": [
+      -4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_28",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:1",
+    "owner": "oled_assembly",
+    "direction": [
+      -4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_29",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:2",
+    "owner": "oled_assembly",
+    "direction": [
+      -4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_30",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:7",
+    "owner": "gps_assembly",
+    "direction": [
+      4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_31",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:3",
+    "owner": "oled_assembly",
+    "direction": [
+      -4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_32",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:6",
+    "owner": "gps_assembly",
+    "direction": [
+      4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_33",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:8",
+    "owner": "gps_assembly",
+    "direction": [
+      4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "name": "fastener_34",
+    "fusionPath": "screws:1+92010A120_Passivated 18-8 Stainless Steel Phillips Flat Head Screw:5",
+    "owner": "gps_assembly",
+    "direction": [
+      4.336808689942018e-18,
+      1.0,
+      0.0
+    ]
+  }
+]

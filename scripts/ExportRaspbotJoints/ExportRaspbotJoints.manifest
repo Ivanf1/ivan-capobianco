@@ -1,0 +1,9 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Ivan Capobianco",
+  "description": { "": "Export Raspbot occurrence identities and joint connections without modifying the design." },
+  "version": "1.0.0",
+  "supportedOS": "mac|windows",
+  "runOnStartup": false
+}

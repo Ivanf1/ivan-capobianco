@@ -45,7 +45,7 @@ class SceneErrorBoundary extends Component<SceneErrorBoundaryProps, SceneErrorBo
 function CanvasFallback() {
   return (
     <img
-      src="/models/raspbot-preview.png"
+      src="/models/raspbot-wheels-preview.png"
       alt="Assembled Raspbot chassis, viewed from the front and side"
       className="h-model-stage w-full object-contain"
     />
@@ -118,7 +118,7 @@ export default function ModelCanvas() {
       </div>
       {failed && (
         <img
-          src="/models/raspbot-preview.png"
+          src="/models/raspbot-wheels-preview.png"
           alt="Assembled Raspbot chassis, viewed from the front and side"
           className="h-model-stage w-full object-contain"
         />

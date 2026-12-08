@@ -3,10 +3,10 @@ import { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { raspbotAssemblies, raspbotExplosionScale } from "./raspbot-model";
+import { raspbotAssemblies, raspbotExplosionScale, raspbotFastenerExtraction } from "./raspbot-model";
 import { applyRaspbotMaterials } from "./raspbot-materials";
 
-const modelUrl = "/models/raspbot.glb";
+const modelUrl = "/models/raspbot-wheels.glb";
 const dracoLoader = new DRACOLoader();
 dracoLoader.setWorkerLimit(2);
 
@@ -83,17 +83,31 @@ export function useRaspbotModel({
     group.updateMatrixWorld(true);
 
     const modelParts: AssemblyPart[] = [];
+    const assemblies = new Set<string>();
+    let fasteners = 0;
     model.traverse((object) => {
-      const definition = raspbotAssemblies[object.userData.assembly];
-      if (!definition || !object.parent) return;
+      const { assembly, fastenerOwner, extractionDirection } = object.userData;
+      if (!assembly || !object.parent) return;
+      const definition = raspbotAssemblies[fastenerOwner ?? assembly];
+      if (!definition) throw new Error(`Unknown assembly or screw owner: ${assembly}`);
+      const offset = new THREE.Vector3(...definition.offset);
+      if (fastenerOwner) {
+        if (!Array.isArray(extractionDirection) || extractionDirection.length !== 3 || !extractionDirection.every(Number.isFinite))
+          throw new Error(`Missing extraction direction: ${assembly}`);
+        offset.addScaledVector(new THREE.Vector3(...extractionDirection).normalize(), raspbotFastenerExtraction);
+        fasteners++;
+      } else {
+        if (assemblies.has(assembly)) throw new Error(`Duplicate assembly: ${assembly}`);
+        assemblies.add(assembly);
+      }
       const origin = object.position.clone();
       const destination = object
         .getWorldPosition(new THREE.Vector3())
-        .add(new THREE.Vector3(...definition.offset).multiplyScalar(raspbotExplosionScale));
+        .add(offset.multiplyScalar(raspbotExplosionScale));
       const delta = object.parent.worldToLocal(destination).sub(origin);
       modelParts.push({ object, origin, delta });
     });
-    if (modelParts.length !== Object.keys(raspbotAssemblies).length)
+    if (assemblies.size !== Object.keys(raspbotAssemblies).length || fasteners !== 34)
       throw new Error("Assembly hierarchy does not match explosion configuration");
     parts.current = modelParts;
 

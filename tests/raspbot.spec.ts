@@ -7,7 +7,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     let modelRequests = 0;
-    page.on("request", request => { if (request.url().endsWith("raspbot.glb")) modelRequests++; });
+    page.on("request", request => { if (request.url().endsWith("raspbot-wheels.glb")) modelRequests++; });
     await page.goto("/projects/raspbot");
     await page.getByText("Camera controls", { exact: true }).click();
     await expect(page.getByRole("button", { name: "Reset view" })).toBeEnabled({ timeout: 60000 });
@@ -33,7 +33,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
 }
 
 test("failed model request leaves the project readable", async ({ page }) => {
-  await page.route("**/models/raspbot.glb", route => route.fulfill({ status: 503 }));
+  await page.route("**/models/raspbot-wheels.glb", route => route.fulfill({ status: 503 }));
   await page.goto("/projects/raspbot");
   await expect(page.getByRole("alert")).toContainText("could not be loaded", { timeout: 30000 });
   await expect(page.getByRole("heading", { name: "The robot", exact: true })).toBeVisible();

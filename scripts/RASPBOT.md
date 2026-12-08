@@ -1,6 +1,31 @@
 # Raspbot model workflow
 
-## Outputs
+## Current wheel model
+
+The served asset is `public/models/raspbot-wheels.glb` (~6.6 MiB): 27 main assemblies plus 34 independently movable shared screws. The old chassis-only GLB is retained. The successful Fusion export contains 259 occurrences, 92 joints, and no warnings.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python scripts/prepare-raspbot.py -- ../fusion/raspbot_wheels.fbx public/models/raspbot-wheels.glb ../fusion/raspbot_wheels.joints.json
+```
+
+Choose a new output filename for subsequent rebuilds. [raspbot_joints.py](./raspbot_joints.py) matches shared screw identities by exported translation AND rotation because FBX truncates long names. Ownership comes exclusively from joint endpoints, never nearest-part guesses. Ambiguous identities, conflicting owners, missing joints, and mismatched top-level positions stop conversion. Headward extraction is measured by comparing the radial extent of both ends along the joint axis; insufficient head/shank contrast also stops conversion. Existing bounds-preservation checks still apply.
+
+The generated `.joints-report.json` records each shared screw's source path, owner, and extraction direction. `.report.json` records assembly bounds and geometry counts. [raspbot-model.ts](../src/components/raspbot/raspbot-model.ts) configures independent motors, adapters and wheels. Each screw follows its owner's offset plus `raspbotFastenerExtraction` along its measured headward direction; both are multiplied by the global explosion scale. Internally embedded fasteners without separate joint assignments remain part of their existing subassembly. Wheel-spin animation is not enabled.
+
+## Exporting joint metadata from Fusion
+
+The new `../fusion/raspbot_wheels.fbx` contains 28 top-level assemblies, but no joint records. Its 34 shared screws must not be assigned by proximity. The matching `.f3z` contains the main design and linked components, with joint records in native binary streams. Use Fusion's API to export resolved occurrence paths rather than decoding those streams heuristically.
+
+1. Open the complete updated Raspbot assembly in Fusion's Design workspace.
+2. Open **Utilities → Scripts and Add-Ins → Scripts** and add the existing script folder `scripts/ExportRaspbotJoints` (the plus/add control).
+3. Select **ExportRaspbotJoints**, then **Run**.
+4. Save as `raspbot_wheels.joints.json` beside the FBX. Choose a new filename if one already exists; the script refuses overwrites.
+
+The script only reads the active design and writes the selected JSON file. It exports standard/as-built joint endpoints, occurrence transforms, joint frames where available, and revolute axes. Optional-property failures are recorded in `warnings`; missing data must be reviewed, not guessed. Units remain Fusion centimeters and radians; coordinate conversion must be explicit. The exporter has been successfully run in Fusion.
+
+The conversion described above implements the joint-based ownership and separate drive components. A joint axis alone does not establish which direction points toward a screw head, so geometry determines that sign.
+
+## Legacy chassis outputs (retained for rollback)
 
 - `public/models/raspbot.glb`: Draco-compressed web model (~3.1 MiB).
 - `public/models/raspbot-preview.png`: screenshot of the assembled viewer; also used when WebGL/loading fails.
@@ -8,7 +33,7 @@
 
 The original `/Users/ivan/Downloads/chassis.fbx` is not modified. The conversion retains 14 named assembly nodes and joins their 3,119 meshes into 14 Blender meshes. glTF splits these by material into rendering primitives; it does not mean only 14 draw calls. No decimation was applied: the ~867k triangles remain, with Draco quantization/compression for download size. Further geometry simplification is a separate visual-quality decision.
 
-## Rebuild from Fusion
+## Legacy chassis rebuild
 
 Run Blender in a separate background process (not inside a working Blender session):
 

@@ -36,7 +36,7 @@ export const projects: Project[] = [
     title: "Raspbot",
     category: "Robotics",
     summary: "Building a Raspberry Pi-based robot for educational purposes.",
-    previewImage: "/models/raspbot-preview.png",
+    previewImage: "/models/raspbot-wheels-preview.png",
     context: "Personal project",
     technologies: ["Raspberry Pi", "Python", "OpenCV", "ROS 2"],
     sections: [
