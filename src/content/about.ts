@@ -21,7 +21,7 @@ export const about = {
       period: "Aug 2026",
     },
     {
-      title: "Laurea Magistrale, Informatica — Curriculum Internet of Things",
+      title: "Master's Degree, Computer Science — Internet of Things",
       organization: "University of Salerno",
       period: "Sep 2023 - Oct 2025",
       description:
@@ -34,7 +34,7 @@ export const about = {
       description: "Practical experience with multi-robot coordination and autonomous systems.",
     },
     {
-      title: "Laurea triennale, Informatics",
+      title: "Bachelor's Degree, Computer Science",
       organization: "University of Salerno",
       period: "2016 - Mar 2023",
       description: "Final grade: 110/110 cum laude",
