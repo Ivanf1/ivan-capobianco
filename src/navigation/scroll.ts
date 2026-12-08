@@ -1,6 +1,7 @@
 import type Lenis from "lenis";
 import type { Navigation } from "./types";
 
+
 function hashTarget(hash: string) {
   try {
     return document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -21,8 +22,8 @@ export function restoreNavigationScroll(incoming: Navigation, lenis: Lenis | nul
   }
 
   const target = hashTarget(incoming.hash);
-  const smooth =
-    incoming.samePage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Native anchor animation is independent of wheel smoothing/device type.
+  const smooth = incoming.samePage && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!target) {
     scrollTo(0, lenis, smooth);
     return;

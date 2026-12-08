@@ -73,6 +73,39 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   });
 }
 
+test("desktop smoothing follows motion preference, not viewport width", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const lenisIsActive = () => page.evaluate(() => document.documentElement.classList.contains("lenis"));
+  await expect.poll(lenisIsActive).toBe(true);
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect.poll(lenisIsActive).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(lenisIsActive).toBe(false);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(lenisIsActive).toBe(true);
+});
+
+test("touch devices stay native at phone and tablet widths", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 }, reducedMotion: "no-preference" });
+  const page = await context.newPage();
+  try {
+    await page.goto("/");
+    const lenisIsActive = () => page.evaluate(() => document.documentElement.classList.contains("lenis"));
+    await expect.poll(lenisIsActive).toBe(false);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect.poll(lenisIsActive).toBe(false);
+    await page.getByRole("link", { name: "Projects", exact: true }).click();
+    await expect.poll(() => page.locator("#projects").evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(32);
+    await expect.poll(lenisIsActive).toBe(false);
+  } finally {
+    await context.close();
+  }
+});
+
 test("hash links keep the page mounted and separate history entries restore independently", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
